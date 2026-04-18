@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>BopiiMandarin</title>
+    <meta
+      name="description"
+      content="Belajar Mandarin untuk penutur Indonesia dengan pinyin, aksara sederhana, aksara tradisional, dan audio langsung di browser."
+    />
+    <meta name="theme-color" content="#cb5a2e" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <main class="phone-frame">
+        <section class="hero-card">
+          <p class="eyebrow">Belajar Mandarin dari Nol</p>
+          <h1>BopiiMandarin</h1>
+          <p class="hero-copy">
+            Untuk penutur Indonesia: mulai dari pinyin, lihat <strong>简体</strong> dan
+            <strong>繁體</strong>, lalu dengarkan pelafalan langsung di browser.
+          </p>
+          <div class="hero-stats">
+            <div>
+              <span class="stat-label">Pelajaran</span>
+              <strong id="lesson-count">0</strong>
+            </div>
+            <div>
+              <span class="stat-label">Mode huruf</span>
+              <strong id="writing-mode-label">简体</strong>
+            </div>
+            <div>
+              <span class="stat-label">Audio</span>
+              <strong>Browser TTS</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="toolbar-card">
+          <div class="view-toggle" aria-label="Chinese script switch">
+            <button class="toggle-button is-active" data-script="simplified">简体</button>
+            <button class="toggle-button" data-script="traditional">繁體</button>
+          </div>
+          <label class="search-box">
+            <span>Cari pinyin / arti</span>
+            <input id="search-input" type="search" placeholder="contoh: ma, salam, angka" />
+          </label>
+        </section>
+
+        <section class="lesson-strip" aria-label="Lesson categories">
+          <button class="chip is-active" data-filter="all">Semua</button>
+          <button class="chip" data-filter="Pinyin Dasar">Pinyin</button>
+          <button class="chip" data-filter="Nada">Nada</button>
+          <button class="chip" data-filter="Kosakata Dasar">Kosakata</button>
+          <button class="chip" data-filter="Kalimat Harian">Kalimat</button>
+        </section>
+
+        <section class="lesson-list" id="lesson-list"></section>
+
+        <section class="practice-card" id="practice-card">
+          <div class="practice-header">
+            <p class="eyebrow">Latihan Ringan</p>
+            <h2>Cocokkan bunyi dan arti</h2>
+          </div>
+          <div class="practice-content">
+            <p id="practice-prompt">Tekan "Soal Baru" untuk mulai latihan.</p>
+            <div id="practice-options" class="practice-options"></div>
+            <div class="practice-actions">
+              <button id="new-question-button" class="secondary-button">Soal Baru</button>
+              <button id="reveal-answer-button" class="ghost-button">Lihat Jawaban</button>
+            </div>
+            <p id="practice-feedback" class="practice-feedback"></p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="lesson-template">
+      <article class="lesson-card">
+        <header class="lesson-header">
+          <div>
+            <p class="lesson-category"></p>
+            <h2 class="lesson-title"></h2>
+          </div>
+          <button class="audio-button" type="button">Putar</button>
+        </header>
+        <div class="lesson-main">
+          <p class="lesson-pinyin"></p>
+          <p class="lesson-character"></p>
+          <p class="lesson-indonesian"></p>
+        </div>
+        <div class="lesson-grid">
+          <div>
+            <span class="field-label">简体</span>
+            <p class="lesson-simplified"></p>
+          </div>
+          <div>
+            <span class="field-label">繁體</span>
+            <p class="lesson-traditional"></p>
+          </div>
+        </div>
+        <div class="lesson-example">
+          <span class="field-label">Contoh</span>
+          <p class="lesson-example-text"></p>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

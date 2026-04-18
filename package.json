@@ -1,0 +1,22 @@
+{
+  "name": "whatsapp-auto-reply",
+  "version": "1.0.0",
+  "description": "WhatsApp 自动回复（OpenAI 驱动），支持草稿测试与生效日期范围",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js",
+    "dev": "node bot.js",
+    "learn-app": "node web.js"
+  },
+  "keywords": ["whatsapp", "auto-reply", "bot"],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^16.6.1",
+    "openai": "^5.12.2",
+    "whatsapp-web.js": "^1.26.0",
+    "qrcode-terminal": "^0.12.0"
+  }
+}

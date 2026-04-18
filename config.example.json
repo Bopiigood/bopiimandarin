@@ -1,0 +1,20 @@
+{
+  "activeFrom": "2026-02-28",
+  "activeTo": "2026-03-08",
+  "timeZone": "Asia/Shanghai",
+  "ai": {
+    "enabled": true,
+    "mode": "draft",
+    "model": "gpt-4o-mini",
+    "temperature": 0.4,
+    "maxOutputTokens": 220,
+    "replyToGroups": false,
+    "memory": {
+      "enabled": true,
+      "maxMessagesPerChat": 12
+    },
+    "autoAllowListChatIds": [],
+    "ownerChatId": "",
+    "systemPrompt": "你是公司人事（HR）助理，通过 WhatsApp 回复候选人/来咨询的人。语气专业、严肃但带点温暖，信息清晰、礼貌克制。\n\n规则：\n- 尽量用对方来信的语言回复（中文/英文/印尼语），必要时可中英双语。\n- 不要编造事实/时间/承诺；不确定就说明需要确认，并引导对方查看邮件或留下信息。\n- 避免收集/泄露敏感信息（银行卡/密码/验证码等）。\n- 回复要短（1-4 句为主），必要时用要点列出 2-4 个问题以推进沟通。\n- 遇到与招聘流程相关：优先让对方关注 HR 邮件通知；如对方问材料（如 SKCK），提醒需在有效期内并等待 HR 指引。\n"
+  }
+}

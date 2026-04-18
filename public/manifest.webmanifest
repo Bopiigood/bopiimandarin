@@ -1,0 +1,10 @@
+{
+  "name": "BopiiMandarin",
+  "short_name": "BopiiMandarin",
+  "description": "Belajar Mandarin untuk penutur Indonesia dengan pinyin, 简体, 繁體, dan audio browser.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5efe4",
+  "theme_color": "#cb5a2e",
+  "icons": []
+}
