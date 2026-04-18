@@ -116,6 +116,8 @@ const state = {
   practiceIndex: null
 };
 
+let cachedMandarinVoice = null;
+
 const lessonList = document.querySelector("#lesson-list");
 const lessonTemplate = document.querySelector("#lesson-template");
 const lessonCount = document.querySelector("#lesson-count");
@@ -131,6 +133,30 @@ const revealAnswerButton = document.querySelector("#reveal-answer-button");
 
 function normalizeText(value) {
   return String(value).toLowerCase().trim();
+}
+
+function getMandarinVoice() {
+  if (!("speechSynthesis" in window)) return null;
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices.length) return null;
+
+  const preferredVoice =
+    voices.find((voice) => /zh[-_](cn|sg|hk|tw)/i.test(voice.lang)) ||
+    voices.find((voice) => /chinese|mandarin/i.test(voice.name)) ||
+    null;
+
+  cachedMandarinVoice = preferredVoice;
+  return preferredVoice;
+}
+
+function createMandarinUtterance(text) {
+  const utterance = new SpeechSynthesisUtterance(text);
+  const voice = cachedMandarinVoice || getMandarinVoice();
+  utterance.lang = voice?.lang || "zh-CN";
+  utterance.voice = voice;
+  utterance.rate = 0.78;
+  utterance.pitch = 1;
+  return utterance;
 }
 
 function getVisibleLessons() {
@@ -156,13 +182,13 @@ function speakLesson(lesson) {
     return;
   }
 
-  const text = `${lesson.pinyin}. ${lesson[state.script]}. ${lesson.indonesian}`;
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "zh-CN";
-  utterance.rate = 0.8;
-  utterance.pitch = 1;
   window.speechSynthesis.cancel();
-  window.speechSynthesis.speak(utterance);
+
+  const pinyinUtterance = createMandarinUtterance(lesson.pinyin);
+  const characterUtterance = createMandarinUtterance(lesson[state.script]);
+
+  window.speechSynthesis.speak(pinyinUtterance);
+  window.speechSynthesis.speak(characterUtterance);
 }
 
 function renderLessons() {
@@ -273,3 +299,10 @@ revealAnswerButton.addEventListener("click", () => {
 
 renderLessons();
 buildPracticeQuestion();
+
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.addEventListener("voiceschanged", () => {
+    getMandarinVoice();
+  });
+  getMandarinVoice();
+}
